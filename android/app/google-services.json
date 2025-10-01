@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "751808556541",
+    "project_id": "onggijonggi-95035",
+    "storage_bucket": "onggijonggi-95035.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:751808556541:android:6707811fc21551a72c3d94",
+        "android_client_info": {
+          "package_name": "com.example.onggijonggi"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "751808556541-ui8ancl4ej7ngqu5tknngfj5ggkae4li.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.onggijonggi",
+            "certificate_hash": "0dbd603c2c7871ea5b8cb53b72453ae43cea77e0"
+          }
+        },
+        {
+          "client_id": "751808556541-j55petoft88vg2gtpbm16gd7r0enn82g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC0abAo77D1W0MKAZJxN9zgZeWsQC06y_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "751808556541-j55petoft88vg2gtpbm16gd7r0enn82g.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "751808556541-62f62pdu4094pe2q4btigkjjv82vrud9.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.onggijongi"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:751808556541:android:c03e444150a266012c3d94",
+        "android_client_info": {
+          "package_name": "com.example.onggijongi"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "751808556541-j55petoft88vg2gtpbm16gd7r0enn82g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC0abAo77D1W0MKAZJxN9zgZeWsQC06y_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "751808556541-j55petoft88vg2gtpbm16gd7r0enn82g.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "751808556541-62f62pdu4094pe2q4btigkjjv82vrud9.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.onggijongi"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
