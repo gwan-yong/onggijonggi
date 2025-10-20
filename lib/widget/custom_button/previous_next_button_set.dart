@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:onggijongi/widget/common_button/previous_button.dart';
+import 'package:onggijongi/widget/custom_button/previous_button.dart';
 import 'basic_button.dart';
 
 

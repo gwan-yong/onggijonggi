@@ -7,7 +7,7 @@ import 'package:onggijongi/screen/welcome_screen.dart';
 
 import '../controller/login_controller.dart';
 import '../theme/app_colors.dart';
-import '../widget/common_button/previous_next_button_set.dart';
+import '../widget/custom_button/previous_next_button_set.dart';
 import '../widget/login/id_input_widget.dart';
 import '../widget/login/password_input_wdget.dart';
 

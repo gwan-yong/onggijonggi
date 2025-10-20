@@ -55,7 +55,6 @@ class LoginController extends GetxController{
         .where("id", isEqualTo: id)
         .where("password", isEqualTo: password)
         .get();
-
     return snapshot.docs.isNotEmpty;
   }
 
