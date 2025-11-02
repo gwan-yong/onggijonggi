@@ -79,7 +79,7 @@ class _DaumPostAddressSearchButtonState extends State<DaumPostAddressSearchButto
                       });
 
                       // 2️⃣ 컨트롤러에 값 전달
-                      AddHouseController.to.AddressSet(model.address);
+                      AddHouseController.to.AddressSet(model.sido,model.sigungu,model.bname,);
                     }
                   } catch (error) {
                     print(error);

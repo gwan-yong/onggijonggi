@@ -28,7 +28,7 @@ class _ServiceSelectWidgetState extends State<ServiceSelectWidget> {
           ),
         ),
         const SizedBox(height: 40),
-        Obx(
+        /*Obx(
           () => Wrap(
             spacing: 10,
             runSpacing: 12,
@@ -82,6 +82,59 @@ class _ServiceSelectWidgetState extends State<ServiceSelectWidget> {
               );
             }),
           ),
+        ),*/
+        Obx(() =>
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              // 컨트롤러의 services 목록 사용
+              children: AddHouseController.to.services.map((condition) {
+                // 컨트롤러의 selectedService 상태를 확인
+                final bool isSelected = AddHouseController.to
+                    .selectedService.contains(condition);
+
+                return GestureDetector(
+                  // 탭 시 컨트롤러의 토글 함수 호출 (setState 불필요)
+                  onTap: () =>
+                      AddHouseController.to.toggleSelection(condition),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      border: Border.all(
+                        // 선택 상태에 따라 색상 변경
+                        color: isSelected
+                            ? AppColors.primaryColor
+                            : AppColors.disableColor!,
+                        width: 1.5,
+                      ),
+                      borderRadius: BorderRadius.circular(30),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.05),
+                          spreadRadius: 1,
+                          blurRadius: 2,
+                        ),
+                      ],
+                    ),
+                    child: Text(
+                      condition,
+                      style: TextStyle(
+                        // 선택 상태에 따라 텍스트 스타일 변경
+                        color: isSelected ? AppColors.primaryColor : AppColors
+                            .disableColor,
+                        fontWeight: isSelected
+                            ? FontWeight.bold
+                            : FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
+            )
         ),
       ],
     );

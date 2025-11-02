@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-
 import '../../controller/sing_up_controller.dart';
 
 class ProfilePhotoWidget extends StatefulWidget {
@@ -14,21 +13,13 @@ class ProfilePhotoWidget extends StatefulWidget {
 
 class _ProfilePhotoWidgetState extends State<ProfilePhotoWidget> {
 
-  File? selectedImage;
-  final ImagePicker _picker = ImagePicker();
+  XFile? selectedImage;
 
-  Future<void> _pickImage() async {
-    final XFile? image = await _picker.pickImage(
-      source: ImageSource.gallery, // 갤러리 선택
-      maxWidth: 600,
-    );
-
-    if (image != null) {
-      setState(() {
-        selectedImage = File(image.path);
-      });
-      SingUpController.to.enableButton();
-    }
+  Future getGalleryImage() async {
+    var image = await ImagePicker().pickImage(source: ImageSource.gallery);
+    setState(() {
+      selectedImage = image;
+    });
   }
 
   @override
@@ -37,27 +28,33 @@ class _ProfilePhotoWidgetState extends State<ProfilePhotoWidget> {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Text(
-          "마지막으로 \n 프로필 사진만 올려주시면 끝이에요!",
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.displayMedium,
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 30),
+          child: Text(
+            "마지막으로 프로필 사진만 올려주시면 끝이에요!",
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.displayMedium,
+          ),
         ),
         const SizedBox(height: 20),
         GestureDetector(
-          onTap: _pickImage,
-          child: CircleAvatar(
-            radius: 60,
-            backgroundColor: Colors.grey[200],
-            backgroundImage:
-            selectedImage != null ? FileImage(selectedImage!) : null,
-            child: selectedImage == null
-                ? const Icon(
-              Icons.camera_alt,
-              size: 40,
-              color: Colors.grey,
-            )
-                : null,
-          ),
+          onTap: getGalleryImage,
+          child:
+          selectedImage == null ?
+              CircleAvatar(
+                radius: 60,
+                backgroundColor: Colors.grey[200],
+                child: Icon(
+                  Icons.camera_alt,
+                  size: 40,
+                  color: Colors.grey,
+                ),
+              ) :
+              CircleAvatar(
+                backgroundImage: FileImage(File(selectedImage!.path)),
+                radius: 60,
+              )
+          ,
         ),
         const SizedBox(height: 20),
         const Text(

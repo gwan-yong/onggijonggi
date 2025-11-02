@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:onggijongi/screen/add_house_screen.dart';
+import 'package:onggijongi/screen/search_house_screen.dart';
 import 'package:onggijongi/screen/welcome_screen.dart';
 
 import '../controller/sing_up_controller.dart';
@@ -111,7 +112,7 @@ class _SingUpScreen extends State<SingUpScreen> {
                     }else{
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => WelcomeScreen()),
+                        MaterialPageRoute(builder: (context) => SearchHouseScreen()),
                       );
                     }
                     SingUpController.to.stepRest();
