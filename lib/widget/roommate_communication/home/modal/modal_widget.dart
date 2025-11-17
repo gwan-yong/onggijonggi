@@ -3,6 +3,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:onggijongi/controller/modal_controller.dart';
 import 'package:onggijongi/theme/app_colors.dart';
+import 'package:onggijongi/widget/roommate_communication/home/modal/member_selector.dart';
+import 'package:onggijongi/widget/roommate_communication/home/modal/modal_item_name_input.dart';
+import 'package:onggijongi/widget/roommate_communication/home/modal/shared_item_color_selector.dart';
 
 import 'icon_selector_widget.dart';
 
@@ -10,37 +13,38 @@ class ModalWidget extends StatelessWidget {
   ModalWidget({super.key});
 
   final ModalContoller controller = Get.put(ModalContoller());
+  final ScrollController scrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
+    // ⭐ 키보드 변화 감지 후 스크롤 이동
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (MediaQuery.of(context).viewInsets.bottom > 0) {
+        // 키보드가 올라온 상태
+        Future.delayed(const Duration(milliseconds: 150), () {
+          scrollController.animateTo(
+            scrollController.position.maxScrollExtent,
+            duration: const Duration(milliseconds: 250),
+            curve: Curves.easeOut,
+          );
+        });
+      }
+    });
+
     return Obx(
       () => Stack(
         children: [
           Column(
             mainAxisAlignment: MainAxisAlignment.end,
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6.0),
                 child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 200),
-                  transitionBuilder:
-                      (Widget child, Animation<double> animation) {
-                        return FadeTransition(
-                          opacity: animation,
-                          child: SlideTransition(
-                            position: Tween<Offset>(
-                              begin: const Offset(0, 0.3),
-                              end: Offset.zero,
-                            ).animate(animation),
-                            child: child,
-                          ),
-                        );
-                      },
+                  duration: const Duration(milliseconds: 300),
                   child: controller.isModalVisible.value
                       ? Container(
-                          key: const ValueKey("textVisible"),
-                          height: 780,
+                          key: const ValueKey("visible"),
+                          height: MediaQuery.of(context).size.height * 0.75,
                           decoration: BoxDecoration(
                             borderRadius: const BorderRadius.only(
                               topLeft: Radius.circular(32),
@@ -49,9 +53,8 @@ class ModalWidget extends StatelessWidget {
                             color: AppColors.whiteColor,
                           ),
                           child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              // ---- 헤더 영역 ----
                               Padding(
                                 padding: const EdgeInsets.all(10),
                                 child: Row(
@@ -75,16 +78,12 @@ class ModalWidget extends StatelessWidget {
                                         child: SvgPicture.asset(
                                           "assets/image/close.svg",
                                           fit: BoxFit.contain,
-                                          colorFilter: ColorFilter.mode(
-                                            AppColors.primaryColor,
-                                            BlendMode.srcIn,
-                                          ),
                                         ),
                                       ),
                                     ),
                                     Text(
                                       controller.selectedTab.value ==
-                                              modalType.addSharedItem
+                                              modalType.addDutyItem
                                           ? "당번 항목 추가"
                                           : "공용 품목 추가",
                                       style: Theme.of(
@@ -92,8 +91,10 @@ class ModalWidget extends StatelessWidget {
                                       ).textTheme.displayLarge,
                                     ),
                                     GestureDetector(
-                                      onTap: () {
-                                        print("확인 버튼 클릭");
+                                      onTap: () async {
+                                        await controller.addDutyContent();
+                                        controller.hideModal();             // 모달 자동 닫기 (선택)
+                                        controller.modalNameTextController.clear(); // 입력값 초기화 (선택)
                                       },
                                       child: Container(
                                         width: 50,
@@ -110,21 +111,56 @@ class ModalWidget extends StatelessWidget {
                                         child: SvgPicture.asset(
                                           "assets/image/ok.svg",
                                           fit: BoxFit.contain,
-                                          colorFilter: ColorFilter.mode(
-                                            AppColors.primaryColor,
-                                            BlendMode.srcIn,
-                                          ),
                                         ),
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
-                              Center(child: IconSelectorWidget()),
+
+                              // ---- 내용 스크롤 영역 ----
+                              Expanded(
+                                child: SingleChildScrollView(
+                                  controller: scrollController,
+                                  /*keyboardDismissBehavior:
+                            ScrollViewKeyboardDismissBehavior.onDrag,*/
+
+                                  // 키보드 높이만큼 패딩 추가
+                                  padding: EdgeInsets.only(
+                                    bottom: MediaQuery.of(
+                                      context,
+                                    ).viewInsets.bottom,
+                                  ),
+
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      const SizedBox(height: 10),
+                                      Center(child: IconSelectorWidget()),
+                                      ModalItemNameInput(),
+                                      if (controller.selectedTab.value ==
+                                          modalType.addSharedItem)
+                                        Center(
+                                          child: SharedItemColorSelector(),
+                                        ),
+                                      if (controller.selectedTab.value ==
+                                          modalType.addDutyItem)
+                                        Center(
+                                          child:Padding(
+                                            padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                                            child: MemberSelector(),
+                                          ),
+                                        ),
+                                      const SizedBox(height: 20),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
                         )
-                      : const SizedBox(key: ValueKey("textHidden")),
+                      : const SizedBox(key: ValueKey("hidden")),
                 ),
               ),
             ],

@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../theme/app_colors.dart';
+import '../../../theme/app_colors.dart';
 
 
 class ProfilePictureFrame extends StatelessWidget {

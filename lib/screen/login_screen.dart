@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:onggijongi/screen/login_result_screen.dart';
+import 'package:onggijongi/screen/roommate_communication_screen.dart';
 import 'package:onggijongi/screen/welcome_screen.dart';
 
 import '../controller/login_controller.dart';
@@ -77,7 +78,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => LoginReultScreen(),
+                                builder: (context) =>
+                                    RoommateCommunicationScreen(),
                               ),
                             );
                           } else {

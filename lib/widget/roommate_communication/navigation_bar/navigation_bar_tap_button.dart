@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:onggijongi/controller/navigator_bar_controller.dart';
 import 'package:onggijongi/theme/app_colors.dart';
 
 
@@ -36,43 +37,29 @@ class NavigationBarTabButton extends StatelessWidget {
               decoration: BoxDecoration(
                 color: isSelected
                     ? AppColors.primaryColor
-                    : AppColors.disableColor,
+                    : AppColors.whiteColor,
                 borderRadius: BorderRadius.circular(30),
               ),
               child: Padding(
                 padding:
-                const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-                child: Row(
+                const EdgeInsets.symmetric(vertical: 1, horizontal: 1),
+                child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     SvgPicture.asset(
                       svgAssetPath,
                       fit: BoxFit.contain,
                       colorFilter: ColorFilter.mode(
-                        isSelected
-                            ? AppColors.whiteColor
-                            : AppColors.grayColor,
+                        AppColors.blackColor,
                         BlendMode.srcIn,
                       ),
                     ),
-                    AnimatedSize(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeInOut,
-                      child: isSelected
-                          ? Padding(
-                        padding:
-                        const EdgeInsets.symmetric(horizontal: 6.0),
-                        child: Text(
-                          label,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelLarge
-                              ?.copyWith(
-                            color: AppColors.whiteColor,
-                          ),
-                        ),
-                      )
-                          : const SizedBox.shrink(),
+                    Text(
+                      label,
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
                     ),
                   ],
                 ),
@@ -85,4 +72,4 @@ class NavigationBarTabButton extends StatelessWidget {
   }
 }
 
-enum navigationBar { home, profile}
+enum navigationBar { home, message}

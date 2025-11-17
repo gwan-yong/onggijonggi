@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:onggijongi/screen/sing_up_screen.dart';
 import '../controller/login_controller.dart';
@@ -22,7 +23,11 @@ class WelcomeScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               // 로고 이미지
-              Image.asset("assets/image/logo.png"),
+              Container(
+                  height: 200,
+                  width: 200,
+                  child: Image.asset("assets/image/logo.png"),
+              ),
               const SizedBox(height: 10),
               // 앱 이름
               const Text(

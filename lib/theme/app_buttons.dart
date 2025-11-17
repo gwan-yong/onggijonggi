@@ -21,7 +21,7 @@ class AppButtons {
   static ElevatedButton back({required VoidCallback onPressed}) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.whiteButtonColor,
+        backgroundColor: AppColors.whiteColor,
         shape: CircleBorder(),
         padding: EdgeInsets.zero, //아이콘 중심 전환
         tapTargetSize: MaterialTapTargetSize.shrinkWrap

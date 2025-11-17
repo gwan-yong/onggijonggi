@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:onggijongi/controller/icon_selecter_controllor.dart';
+import 'package:onggijongi/controller/modal_controller.dart';
 import 'package:onggijongi/theme/app_colors.dart';
 
 class IconSelectorWidget extends StatelessWidget {
   IconSelectorWidget({super.key});
 
-  final IconSelectorController controller = Get.put(IconSelectorController());
+  final ModalContoller controller = Get.put(ModalContoller());
 
   final List<String> iconList = [
     "assets/icons/chair.svg",
@@ -39,10 +39,7 @@ class IconSelectorWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 20),
-        Text(
-          "아이콘",
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
+        Text("아이콘", style: Theme.of(context).textTheme.bodyMedium),
         const SizedBox(height: 10),
 
         /// 아이콘 그리드 (6열 고정)
@@ -55,8 +52,7 @@ class IconSelectorWidget extends StatelessWidget {
               child: GestureDetector(
                 onTap: () => controller.selectIcon(icon),
                 child: Obx(() {
-                  final bool isSelected =
-                      controller.selectedIcon.value == icon;
+                  final bool isSelected = controller.selectedIcon.value == icon;
 
                   return Container(
                     padding: const EdgeInsets.all(8),

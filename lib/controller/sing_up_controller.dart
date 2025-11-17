@@ -96,11 +96,11 @@ class SingUpController extends GetxController{
       "name": "${nameController.text}",
       "gender": "${gender.value}",
       "createdAt": FieldValue.serverTimestamp(),
-      "phone":"${phoneController.text} ",
-      "birth":"${birthController.text} ",
-      "id":"${idController.text} ",
-      "password":"${passwordController.text} ",
-      "role":"${role.value} ",
+      "phone":"${phoneController.text}",
+      "birth":"${birthController.text}",
+      "id":"${idController.text}",
+      "password":"${passwordController.text}",
+      "role":"${role.value}",
     });
   }
 

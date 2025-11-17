@@ -14,7 +14,7 @@ final ThemeData appThemeData = ThemeData(
     bodyLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.w700),
     bodyMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
     bodySmall: TextStyle(fontSize : 14, fontWeight : FontWeight.w400),
-    labelLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color:AppColors.whiteButtonColor),
+    labelLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color:AppColors.whiteColor),
     labelSmall: TextStyle(fontSize : 11, fontWeight : FontWeight.w400),
   ),
   elevatedButtonTheme : ElevatedButtonThemeData(
