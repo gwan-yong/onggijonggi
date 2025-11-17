@@ -82,7 +82,7 @@ class SingUpController extends GetxController{
 
   void memberInfoPrint () {
     print('memeberInfo \n '
-        '${nameController.text} \n'
+        '${nameController.text}\n'
         '${gender.value} \n '
         '${phoneController.text} \n '
         '${birthController.text} \n '
@@ -96,12 +96,20 @@ class SingUpController extends GetxController{
       "name": "${nameController.text}",
       "gender": "${gender.value}",
       "createdAt": FieldValue.serverTimestamp(),
-      "phone":"${phoneController.text} ",
-      "birth":"${birthController.text} ",
-      "id":"${idController.text} ",
-      "password":"${passwordController.text} ",
-      "role":"${role.value} ",
+      "phone":"${phoneController.text}",
+      "birth":"${birthController.text}",
+      "id":"${idController.text}",
+      "password":"${passwordController.text}",
+      "role":"${role.value}",
     });
+  }
+
+  Future<bool> checkHost(String id) async{
+    final snapshot = await db.collection("users")
+        .where("id", isEqualTo: id)
+        .where("role", isEqualTo: "host")
+        .get();
+    return snapshot.docs.isNotEmpty;
   }
 
 }

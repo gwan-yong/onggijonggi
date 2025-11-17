@@ -14,7 +14,7 @@ class PreviousButton extends StatelessWidget{
       child: ElevatedButton(
           onPressed: onPressed,
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.whiteButtonColor,
+            backgroundColor: AppColors.whiteColor,
             shape: CircleBorder(),
             padding: EdgeInsets.zero, //아이콘 중심 전환
           ),

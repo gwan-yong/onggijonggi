@@ -2,11 +2,13 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:onggijongi/screen/add_house_screen.dart';
+import 'package:onggijongi/screen/search_house_screen.dart';
 import 'package:onggijongi/screen/welcome_screen.dart';
 
 import '../controller/sing_up_controller.dart';
 import '../theme/app_colors.dart';
-import '../widget/common_button/previous_next_button_set.dart';
+import '../widget/custom_button/previous_next_button_set.dart';
 import '../widget/sing_up/birth_input_widget.dart';
 import '../widget/sing_up/gender_select_widget.dart';
 import '../widget/sing_up/id_input_widget.dart';
@@ -100,13 +102,20 @@ class _SingUpScreen extends State<SingUpScreen> {
                     SingUpController.to.nextStep();
                   }
                   if(SingUpController.to.page.value == 9){
-                    SingUpController.to.stepRest();
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => WelcomeScreen()),
-                    );
                     SingUpController.to.memberInfoPrint();
                     SingUpController.to.addUser();
+                    if(SingUpController.to.role.value=='host'){
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => AddHouseScreen()),
+                      );
+                    }else{
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => SearchHouseScreen()),
+                      );
+                    }
+                    SingUpController.to.stepRest();
                   }
                 },
                 isButtonEnabled: SingUpController.to.isButtonEnable.value,

@@ -12,7 +12,7 @@ class BirthInputWidget extends StatefulWidget {
 }
 
 class _BirthInputWidgetState extends State<BirthInputWidget> {
-  DateTime? selectedDate;
+  DateTime? selectedDate = DateTime.now();
 
   // Cupertino DatePicker를 모달로 띄우기
   void _pickDate() {
@@ -29,7 +29,7 @@ class _BirthInputWidgetState extends State<BirthInputWidget> {
           children: [
             // 완료 버튼
             SizedBox(
-              height: 50,
+              height: 60,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -55,7 +55,7 @@ class _BirthInputWidgetState extends State<BirthInputWidget> {
             Expanded(
               child: CupertinoDatePicker(
                 mode: CupertinoDatePickerMode.date,
-                initialDateTime: initialDate,
+                initialDateTime: selectedDate,
                 minimumDate: firstDate,
                 maximumDate: lastDate,
                 onDateTimeChanged: (DateTime date) {

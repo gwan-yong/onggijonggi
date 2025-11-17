@@ -26,7 +26,7 @@ class BasicButton extends StatelessWidget {
           backgroundColor: isButtonEnabled
           ? AppColors.primaryColor
           : AppColors.disableColor,
-          foregroundColor: AppColors.whiteButtonColor,
+          foregroundColor: AppColors.whiteColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(32),
           ),
